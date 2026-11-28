@@ -1,0 +1,29 @@
+.header {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-inline: 4vw;
+    position: relative;
+}
+
+.period {
+    color: var(--emphasis);
+}
+
+.title {
+    color: var(--pt);
+    font-family: var(--pf);
+    font-size: max(99px, 23.1vw);
+    margin: 0;
+    padding-top: 2vh;
+}
+
+.tagline {
+    border-top: 2px solid var(--border);
+    /* Could use --emphasis here */
+    color: var(--st);
+    font-family: var(--sf);
+    font-size: max(14px, 1.7vw);
+    margin-top: 3vh;
+    padding-top: 1.25rem;
+}

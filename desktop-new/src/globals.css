@@ -1,0 +1,54 @@
+:root {
+    --background: #eee7db;
+    --foreground: #f8f4e9;
+
+    /* Fonts */
+    --pf: "Righteous";
+    --sf: "Instrument Serif";
+    
+    /* Text */
+    --pt: #292823;
+    --st: #877f72;
+    
+    --border: #d7cdbc;
+    --emphasis: #b73c32;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0e1012;
+        --foreground: #15181c;
+
+        --pt: #eee8dc;
+        --st: #94979b;
+
+        --border: #343b42;
+        --emphasis: #e75b50;
+    }
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    background-color: var(--background);
+    margin: 0;
+}
+
+body::after {
+    background-image: url("./noise.svg");
+    content: "";
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    position: fixed;
+}

@@ -1,3 +1,27 @@
+import "swiper/css";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Keyboard, Mousewheel } from "swiper/modules";
+import "@fontsource/instrument-serif/400";
+import "@fontsource/righteous/400";
+
+import "./globals.css";
+import Hero from "./components/Hero/Hero";
+
 export default function App() {
-  return null;
+  return (
+    <Swiper
+      direction="vertical"
+      initialSlide={0}
+      keyboard
+      modules={[Keyboard, Mousewheel]}
+      mousewheel
+      slidesPerView={1}
+      speed={500}
+      style={{ height: "100dvh" }}
+    >
+      <SwiperSlide>
+        <Hero />
+      </SwiperSlide>
+    </Swiper>
+  );
 }
