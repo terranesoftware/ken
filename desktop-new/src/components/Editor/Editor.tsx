@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
 
+import Heading from "./components/Heading/Heading";
 import styles from "./Editor.module.css";
 
-const { body, divider, editor, file, filesystem, head, pane } = styles;
+const { body, divider, editor, file, filesystem, pane } = styles;
 
 export default function Editor() {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -16,7 +17,11 @@ export default function Editor() {
       ref={editorRef}
     >
       <section className={`${filesystem} ${pane}`}>
-        <header className={head} />
+        {/* Placeholder */}
+        <Heading
+          nameString="ken/"
+          pathString="~\Desktop"
+        />
         <div className={body} />
       </section>
       <div
@@ -31,7 +36,11 @@ export default function Editor() {
         }}
       />
       <section className={`${file} ${pane}`}>
-        <header className={head} />
+        {/* Placeholder */}
+        <Heading
+          nameString="untitled"
+          pathString=""
+        />
         <div className={body} />
       </section>
     </div>

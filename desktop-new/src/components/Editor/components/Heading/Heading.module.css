@@ -1,0 +1,27 @@
+.head {
+    border-bottom: 2px solid var(--sb);
+    display: flex;
+    flex: 0 0 67px;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+    overflow: hidden;
+    padding-inline: 18px;
+    white-space: nowrap;
+}
+
+.name {
+    color: var(--pt);
+    font-family: var(--pf);
+    font-size: 20px;
+    min-height: 24px;
+}
+
+.path {
+    color: var(--tt);
+    font-family: var(--pf);
+    font-size: 10px;
+    min-height: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

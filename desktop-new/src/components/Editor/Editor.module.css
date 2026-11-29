@@ -24,11 +24,6 @@
     background-color: var(--shell);
 }
 
-.head {
-    border-bottom: 2px solid var(--sb);
-    flex: 0 0 67px;
-}
-
 .pane {
     display: flex;
     flex-direction: column;
