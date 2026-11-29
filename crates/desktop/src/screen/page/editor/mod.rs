@@ -28,7 +28,7 @@ pub(crate) struct Editor {
     divider: Divider,
     file: RwLock<Option<Pane>>,
     filesystem: RwLock<Option<Pane>>,
-    pub(crate) focus: Option<Focus>,
+    pub(crate) focus: RwLock<Option<Focus>>,
     pub(crate) ken: Arc<RwLock<Ken>>,
     pub(crate) layout: RwLock<Layout>
 }
@@ -51,33 +51,33 @@ impl Page {
         
         let editor = Arc::new(Editor {
             divider: divider(),
-            file: if focused {
+            file: RwLock::new(if focused {
                 let mut ken = ken.write().unwrap();
                 
                 let key = ken.files.ephemeral.insert();
                 ken.files.active = Some(File::Ephemeral(key));
                 
-                RwLock::new(Some(file("untitled", palette, "", "")))
+                Some(file("untitled", palette, "", ""))
             }
             else {
-                RwLock::new(None)
-            },
-            filesystem: if !focused {
+                None
+            }),
+            filesystem: RwLock::new(if !focused {
                 // TODO: Have to handle the Result and Option (by switching to the existing tab) here
                 ken.write().unwrap().directories.map.insert(path.unwrap()).unwrap();
                 
                 let directories = &ken.read().unwrap().directories;
-                RwLock::new(Some(filesystem(directories, palette)))
+                Some(filesystem(directories, palette))
             }
             else {
-                RwLock::new(None)
-            },
-            focus: if focused {
+                None
+            }),
+            focus: RwLock::new(if focused {
                 Some(Focus::File)
             }
             else {
                 None
-            },
+            }),
             ken,
             layout: RwLock::new(Layout::default())
         });

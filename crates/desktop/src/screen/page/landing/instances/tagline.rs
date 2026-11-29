@@ -1,6 +1,6 @@
 use std::sync::RwLock;
 
-use glyphon::{Attrs, Buffer, Metrics, Shaping};
+use glyphon::{Attrs, Buffer, Family, Metrics, Shaping, Weight};
 use rand::seq::IndexedRandom;
 
 use crate::screen::landing::{Area, FAMILIES, render::text::{area, center}};
@@ -10,8 +10,7 @@ pub(crate) fn tagline() -> RwLock<(Buffer, Area)> {
         {
             let mut buffer = Buffer::new_empty(Metrics::new(37.5, f32::MIN_POSITIVE));
             
-            let (family, weight) = *FAMILIES.choose(&mut rand::rng()).unwrap();
-            let attrs = Attrs::new().family(family).weight(weight);
+            let attrs = Attrs::new().family(Family::Name("Instrument Serif")).weight(Weight::NORMAL);
             
             buffer.set_text("The text editor is back.", &attrs, Shaping::Advanced, None);
             

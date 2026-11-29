@@ -1,5 +1,5 @@
 use ken::buffers::File;
-use winit::{event::KeyEvent, keyboard::{Key, NamedKey}, window::WindowId};
+use winit::{event::KeyEvent, keyboard::Key, window::WindowId};
 
 use crate::{App, app::handler::we::update, screen::{Page, editor::Focus}};
 
@@ -36,25 +36,37 @@ pub(super) fn ki(
         else {
             match &*screen.page {
                 Page::Editor(editor) => {
-                    if let Some(focus) = editor.focus {
+                    if let Some(focus) = { editor.focus.read().unwrap().clone() } {
                         let mut ken = app.ken.write().unwrap();
                         
-                        match event.logical_key {
-                            Key::Named(NamedKey::ArrowUp) => match focus {
-                                Focus::File => {
-                                    let files = &mut ken.files;
-                                    
-                                    match files.active.as_ref().unwrap() {
-                                        File::Ephemeral(key) => {
-                                            let (line, _) = &mut files.ephemeral.get_mut(*key).cursor;
-                                            
-                                            *line = line.saturating_sub(1);
-                                        }
-                                        File::Persistent(key) => ()
+                        match focus {
+                            Focus::File => {
+                                let files = &mut ken.files;
+                                
+                                match files.active.as_ref().unwrap() {
+                                    File::Ephemeral(key) => {
+                                        let (line, _) = &mut files.ephemeral.get_mut(*key).cursor;
+                                        
+                                        *line = line.saturating_sub(1);
                                     }
+                                    File::Persistent(key) => ()
                                 }
-                                Focus::Filesystem => ()
-                            },
+                            }
+                            Focus::Filesystem => {
+                                let directories = &mut ken.directories;
+                                
+                                if let Some(key) = directories.active.as_ref() {
+                                    let (line, _) = &mut directories.map.get_mut(key).cursor;
+                                    
+                                    *line = line.saturating_sub(1);
+                                    
+                                    update(app.elp.clone(), screen, wid);
+                                }
+                            }
+                        }
+                        
+                        match event.logical_key {
+                            Key::Named(nk) => (),
                             _ => ()
                         }
                     }
@@ -62,7 +74,6 @@ pub(super) fn ki(
                 // Probably allow you to scroll through the landing page buttons later
                 Page::Landing(landing) => ()
             }
-            
         }
     }
 }

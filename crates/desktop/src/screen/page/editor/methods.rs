@@ -3,7 +3,7 @@ use std::sync::Arc;
 use ken::buffers::File;
 use winit::{dpi::PhysicalPosition, window::{CursorIcon, Window}};
 
-use crate::screen::{Destination, PageMethods, Palette, Resources, page::Editor};
+use crate::screen::{Destination, PageMethods, Palette, Resources, editor::Focus, page::Editor};
 
 impl PageMethods for Arc<Editor> {
     fn clicked(
@@ -16,12 +16,16 @@ impl PageMethods for Arc<Editor> {
 
         let file = self.file.read().unwrap();
         let filesystem = self.filesystem.read().unwrap();
+        
+        // Check whether they exist and if (they do,) they were clicked
         if let Some(cursor) = file.as_ref().and_then(|file| file.body.th(layout, point, filesystem.as_ref().map_or(0.0, |_| layout.de()))).or_else(|| {
             filesystem.as_ref().and_then(|filesystem| filesystem.body.th(layout, point, 0.0))
         }) {
             let ken = &mut *self.ken.write().unwrap();
 
             if let Some(active) = ken.files.active.as_ref() {
+                *self.focus.write().unwrap() = Some(Focus::File);
+                
                 let buffer = match active {
                     File::Ephemeral(key) => ken.files.ephemeral.get_mut(*key).unwrap(),
                     File::Persistent(key) => ken.files.persistent.get_mut(key).unwrap()
@@ -29,11 +33,16 @@ impl PageMethods for Arc<Editor> {
 
                 buffer.cursor = (cursor.line, cursor.index);
             }
-            if let Some(active) = ken.directories.active.as_ref() {
+            else if let Some(active) = ken.directories.active.as_ref() {
+                *self.focus.write().unwrap() = Some(Focus::Filesystem);
+                
                 ken.directories.map.get_mut(active).unwrap().cursor = (cursor.line, cursor.index);
             }
         }
-
+        else {
+            *self.focus.write().unwrap() = None;
+        }
+        
         None
     }
     
