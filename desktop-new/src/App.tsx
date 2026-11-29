@@ -1,11 +1,12 @@
 import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Keyboard, Mousewheel } from "swiper/modules";
-import "@fontsource/instrument-serif/400";
-import "@fontsource/righteous/400";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/righteous/400.css";
 
 import "./globals.css";
 import Hero from "./components/Hero/Hero";
+import Start from "./components/Start/Start";
 
 export default function App() {
   return (
@@ -21,6 +22,9 @@ export default function App() {
     >
       <SwiperSlide>
         <Hero />
+      </SwiperSlide>
+      <SwiperSlide>
+        <Start />
       </SwiperSlide>
     </Swiper>
   );
