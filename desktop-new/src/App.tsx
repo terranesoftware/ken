@@ -5,8 +5,8 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/righteous/400.css";
 
 import "./globals.css";
+import Editor from "./components/Editor/Editor";
 import Hero from "./components/Hero/Hero";
-import Start from "./components/Start/Start";
 
 export default function App() {
   return (
@@ -24,7 +24,7 @@ export default function App() {
         <Hero />
       </SwiperSlide>
       <SwiperSlide>
-        <Start />
+        <Editor />
       </SwiperSlide>
     </Swiper>
   );

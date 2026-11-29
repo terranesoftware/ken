@@ -19,7 +19,7 @@
 }
 
 .tagline {
-    border-top: 2px solid var(--border);
+    border-top: 2px solid var(--pb);
     /* Could use --emphasis here */
     color: var(--st);
     font-family: var(--sf);

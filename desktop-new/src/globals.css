@@ -1,6 +1,11 @@
 :root {
     --background: #eee7db;
     --foreground: #f8f4e9;
+    --shell: #f1eadf;
+
+    /* Borders */
+    --pb: #d7cdbc;
+    --sb: #e9e1d5;
 
     /* Fonts */
     --pf: "Righteous";
@@ -10,7 +15,6 @@
     --pt: #292823;
     --st: #877f72;
     
-    --border: #d7cdbc;
     --emphasis: #b73c32;
     --hover: #F0E6D8;
 }
@@ -19,11 +23,13 @@
     :root {
         --background: #0e1012;
         --foreground: #15181c;
+        --shell: #191e22;
 
         --pt: #eee8dc;
         --st: #94979b;
 
-        --border: #343b42;
+        --pb: #343b42;
+        --sb: #292f35;
         --emphasis: #e75b50;
         --hover: #242B30;
     }
@@ -44,13 +50,4 @@ html::-webkit-scrollbar {
 body {
     background-color: var(--background);
     margin: 0;
-}
-
-body::after {
-    background-image: url("./noise.svg");
-    content: "";
-    inset: 0;
-    opacity: 0.55;
-    pointer-events: none;
-    position: fixed;
 }

@@ -1,0 +1,37 @@
+.body {
+    flex: 1;
+    min-height: 0;
+}
+
+.divider {
+    background-color: var(--pb);
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+}
+
+.editor {
+    display: grid;
+    grid-template-columns: attr(data-width px) 2px minmax(0, 1fr);
+    height: 100dvh;
+}
+
+.file {
+    background-color: var(--foreground);
+}
+
+.filesystem {
+    background-color: var(--shell);
+}
+
+.head {
+    border-bottom: 2px solid var(--sb);
+    flex: 0 0 67px;
+}
+
+.pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+}
